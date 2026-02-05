@@ -35,7 +35,7 @@ class QuickTaskForm extends Component
     public function submit()
     {
         $data = $this->validate();
-        $data['user_id'] = Auth::id() ?? 1; // Fallback pour le dev si pas d'auth
+        $data['user_id'] = Auth::id() ?? 1;
         $data['status'] = 'pending';
 
         $this->taskService->create($data);

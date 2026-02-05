@@ -11,16 +11,14 @@
             </header>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Colonne de gauche : Formulaire -->
                 <div class="lg:col-span-1">
                     <div class="sticky top-8">
-                        <livewire:tasks.quick-task-form />
+<!--                        <livewire:tasks.quick-task-form />-->
                     </div>
                 </div>
 
-                <!-- Colonne de droite : Liste -->
                 <div class="lg:col-span-2">
-                    <livewire:tasks.tasks-list />
+<!--                    <livewire:tasks.tasks-list />-->
                 </div>
             </div>
         </div>
@@ -28,6 +26,5 @@
 </template>
 
 <script setup>
-// Pas besoin de script spécifique ici pour l'instant,
-// Livewire gère ses propres interactions.
+
 </script>

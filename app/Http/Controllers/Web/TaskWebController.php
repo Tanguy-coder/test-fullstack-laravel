@@ -99,7 +99,7 @@ class TaskWebController extends BaseWebController
         }
     }
 
-    public function delete($id)
+    public function destroy($id)
     {
         try {
             $this->service->destroy($id);
