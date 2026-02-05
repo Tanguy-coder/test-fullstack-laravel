@@ -1,8 +1,8 @@
-# 📋 Gestionnaire de Tâches (Task Manager)
+#  Gestionnaire de Tâches (Task Manager)
 
 Application web moderne de gestion de tâches développée avec Laravel 10, Vue.js 3, Inertia.js et Livewire 3.
 
-## 🚀 Technologies Utilisées
+## Technologies Utilisées
 
 ### Backend
 - **Laravel 10** - Framework PHP
