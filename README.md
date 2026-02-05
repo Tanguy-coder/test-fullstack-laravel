@@ -1,66 +1,459 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📋 Gestionnaire de Tâches (Task Manager)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web moderne de gestion de tâches développée avec Laravel 10, Vue.js 3, Inertia.js et Livewire 3.
 
-## About Laravel
+## 🚀 Technologies Utilisées
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Backend
+- **Laravel 10** - Framework PHP
+- **PHP 8.1+**
+- **Laravel Sanctum** - Authentification API
+- **Livewire 3** - Composants interactifs
+- **MySQL/PostgreSQL** - Base de données
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Frontend
+- **Vue.js 3** - Framework JavaScript
+- **Inertia.js** - SPA sans API
+- **TailwindCSS** - Framework CSS
+- **Vite** - Build tool
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Prérequis
 
-## Learning Laravel
+- PHP >= 8.1
+- Composer
+- Node.js >= 18.x et npm
+- MySQL/PostgreSQL
+- Git
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Installation
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 1. Cloner le projet
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+git clone https://github.com/Tanguy-coder/test-fullstack-laravel.git
+cd task-manager
+```
 
-## Laravel Sponsors
+### 2. Installer les dépendances PHP
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+composer install
+```
 
-### Premium Partners
+### 3. Installer les dépendances JavaScript
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+npm install
+```
 
-## Contributing
+### 4. Configuration de l'environnement
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+### 5. Configurer la base de données
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Éditer le fichier `.env` :
 
-## Security Vulnerabilities
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_manager
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 6. Exécuter les migrations
 
-## License
+```bash
+php artisan migrate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 7. (Optionnel) Générer des données de test
+
+```bash
+php artisan db:seed
+```
+
+### 8. Compiler les assets
+
+```bash
+npm run dev
+# ou pour la production
+npm run build
+```
+
+### 9. Démarrer le serveur
+
+```bash
+php artisan serve
+```
+
+L'application sera accessible sur `http://localhost:8000`
+
+
+## Authentification
+
+### Web (Breeze)
+- Login/Register via Laravel Breeze
+- Sessions web classiques
+- Routes protégées avec middleware `auth`
+
+### API (Sanctum)
+- Authentification par tokens
+- Endpoint de login : `POST /api/login`
+- Endpoint de logout : `POST /api/logout`
+- Routes protégées avec middleware `auth:sanctum`
+
+## API REST Endpoints
+
+### Authentification
+
+#### Login
+```http
+POST /api/login
+Content-Type: application/json
+
+{
+    "email": "user@example.com",
+    "password": "password"
+}
+```
+
+**Réponse :**
+```json
+{
+    "success": true,
+    "data": {
+        "user": {
+            "id": 1,
+            "name": "John Doe",
+            "email": "user@example.com"
+        },
+        "token": "1|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "message": "Logged in successfully"
+}
+```
+
+#### Logout
+```http
+POST /api/logout
+Authorization: Bearer {token}
+```
+
+### Tâches (Tasks)
+
+Toutes les routes suivantes nécessitent l'authentification Sanctum.
+
+#### Liste des tâches
+```http
+GET /api/tasks
+Authorization: Bearer {token}
+```
+
+#### Détails d'une tâche
+```http
+GET /api/tasks/{id}
+Authorization: Bearer {token}
+```
+
+#### Créer une tâche
+```http
+POST /api/tasks
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+    "title": "Nouvelle tâche",
+    "description": "Description de la tâche",
+    "category_id": 1,
+    "user_id": 1,
+    "status": "pending",
+    "priority": "high",
+    "due_date": "2026-02-15",
+    "completed_at": null
+}
+```
+
+#### Modifier une tâche
+```http
+PUT /api/tasks/{id}
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+    "title": "Tâche modifiée",
+    "status": "in_progress"
+}
+```
+
+#### Supprimer une tâche
+```http
+DELETE /api/tasks/{id}
+Authorization: Bearer {token}
+```
+
+#### Restaurer une tâche (soft delete)
+```http
+POST /api/tasks/{id}/restore
+Authorization: Bearer {token}
+```
+
+#### Filtrer les tâches
+```http
+GET /api/getTasksByFilter?status=pending&priority=high&per_page=5
+Authorization: Bearer {token}
+```
+
+**Paramètres de filtrage disponibles :**
+- `status` : `pending`, `in_progress`, `completed`
+- `priority` : `low`, `medium`, `high`
+- `completed` : `true`, `false`
+- `search` : Recherche par texte
+- `due_date` : `YYYY-MM-DD`
+- `per_page` : `1` à `10` (défaut: 10)
+
+### Catégories (Categories)
+
+#### Liste des catégories
+```http
+GET /api/categories
+Authorization: Bearer {token}
+```
+
+#### Détails d'une catégorie
+```http
+GET /api/categories/{id}
+Authorization: Bearer {token}
+```
+
+#### Créer une catégorie
+```http
+POST /api/categories
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+    "name": "Travail",
+    "color": "#3B82F6",
+    "icon": "briefcase",
+    "user_id": 1
+}
+```
+
+#### Modifier une catégorie
+```http
+PUT /api/categories/{id}
+Authorization: Bearer {token}
+```
+
+#### Supprimer une catégorie
+```http
+DELETE /api/categories/{id}
+Authorization: Bearer {token}
+```
+
+## Routes Web
+
+### Pages publiques
+- `/` - Page d'accueil
+- `/login` - Connexion
+- `/register` - Inscription
+
+### Pages protégées (authentification requise)
+- `/dashboard` - Tableau de bord
+- `/tasks` - Liste des tâches (Livewire)
+- `/tasks/{id}` - Détails d'une tâche (Inertia)
+- `/categories` - Gestion des catégories
+- `/profile` - Profil utilisateur
+
+## Tests
+
+### Exécuter tous les tests
+```bash
+php artisan test
+```
+
+### Tests unitaires uniquement
+```bash
+php artisan test --testsuite=Unit
+```
+
+## Frontend (incomplet)
+
+### Composants Livewire
+- `TasksList` - Liste des tâches avec pagination
+- `QuickTaskForm` - Formulaire rapide de création
+
+### Pages Inertia/Vue
+- `Tasks/Index` - Page principale des tâches
+- `Tasks/Show` - Détails d'une tâche
+
+
+## Sécurité
+
+### Autorisations (Policies)
+- **TaskPolicy** - Gestion des autorisations pour les tâches (pas totalement fait car je ne connais pas les contraintes metiers)
+- **CategoryPolicy** - Gestion des autorisations pour les catégories
+
+### Validation
+- Toutes les requêtes sont validées via Form Requests
+- Validation côté serveur obligatoire
+- Protection CSRF pour les routes web
+
+### Authentification
+- Sanctum pour l'API
+- Breeze pour le web
+- Tokens avec expiration configurable
+
+## Commandes Utiles
+
+### Développement
+```bash
+# Démarrer le serveur de développement
+php artisan serve
+
+# Compiler les assets en mode développement
+npm run dev
+
+# Compiler les assets pour la production
+npm run build
+
+# Nettoyer le cache
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+```
+
+### Base de données
+```bash
+# Créer une migration
+php artisan make:migration create_example_table
+
+# Exécuter les migrations
+php artisan migrate
+
+# Rollback
+php artisan migrate:rollback
+
+# Créer un seeder
+php artisan make:seeder ExampleSeeder
+
+# Exécuter les seeders
+php artisan db:seed
+```
+
+
+## Format de Réponse API
+
+### Succès
+```json
+{
+    "success": true,
+    "data": { ... },
+    "message": "Message de succès"
+}
+```
+
+### Erreur
+```json
+{
+    "success": false,
+    "message": "Message d'erreur"
+}
+```
+
+### Codes HTTP
+- `200` - Succès
+- `201` - Créé
+- `204` - Supprimé (No Content)
+- `400` - Requête invalide
+- `401` - Non authentifié
+- `403` - Non autorisé
+- `404` - Non trouvé
+- `422` - Erreur de validation
+
+#
+## Documentation
+
+- [Laravel 10 Documentation](https://laravel.com/docs/10.x)
+- [Livewire 3 Documentation](https://livewire.laravel.com/docs)
+- [Inertia.js Documentation](https://inertiajs.com/)
+- [Vue.js 3 Documentation](https://vuejs.org/)
+- [TailwindCSS Documentation](https://tailwindcss.com/docs)
+- [Laravel Sanctum Documentation](https://laravel.com/docs/10.x/sanctum)
+
+
+## Choix Techniques
+
+### Architecture en Couches
+
+**Pattern Repository** : Séparation entre la logique métier (Services) et l'accès aux données (Repositories)
+- **Avantage** : Facilité de test, possibilité de changer la source de données sans modifier les services
+- **Implémentation** : Interfaces (`TaskRepositoryInterface`) + Injection de dépendances
+
+**Services** : Logique métier centralisée
+- **Avantage** : Réutilisabilité entre contrôleurs Web et API
+- **Structure** : Services délèguent aux Repositories
+
+### Frontend Hybride (Pas complet)
+
+**Livewire 3** pour les composants interactifs (`TasksList`, `QuickTaskForm`)
+- **Choix** : Permet des interactions temps réel sans JavaScript complexe
+- **Avantage** : Développement rapide, moins de code JavaScript
+
+**Inertia.js + Vue 3** pour les pages (`/tasks`, `/tasks/{id}`)
+- **Choix** : SPA moderne sans API séparée
+- **Avantage** : Expérience utilisateur fluide, partage de code entre frontend/backend
+
+
+### Authentification Double
+
+**Laravel Breeze** pour le web (sessions)
+- **Choix** : Standard Laravel, simple et sécurisé
+- **Usage** : Routes web classiques
+
+**Laravel Sanctum** pour l'API (tokens)
+- **Choix** : Solution native Laravel pour l'authentification API
+- **Avantage** : Tokens légers, pas besoin de Passport
+
+### Validation et Sécurité
+
+**Form Requests** : Validation centralisée
+- **Avantage** : Règles réutilisables, messages d'erreur standardisés
+- **Séparation** : `TaskRequest` pour CRUD, `TaskFilterRequest` pour filtres
+
+**Policies** : Autorisations granulaires
+- **Implémentation** : `TaskPolicy` et `CategoryPolicy`
+- **Avantage** : Logique d'autorisation centralisée et testable
+
+### Base de Données
+
+**Soft Deletes** : Suppression logique
+- **Choix** : Permet la restauration, historique des données
+- **Usage** : Tâches et catégories peuvent être restaurées
+
+**Relations Eloquent** : `belongsTo` pour User et Category
+- **Avantage** : Eager loading possible, requêtes optimisées
+
+### API REST
+
+**Resources** : Transformation des données
+- **Choix** : Format JSON standardisé
+- **Avantage** : Séparation présentation/logique métier
+
+**Base Controllers** : `BaseApiController` et `BaseWebController`
+- **Avantage** : Réponses standardisées, moins de duplication
+
+##  Points Bloquants 
+
+### 1. Intégration Livewire + Inertia
+
+**Problème** : Difficulte a combiner les deux frameworks, donc le frontend n'est pas complet.
+
+
